@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIMAY Clínicas — Gestão para clínicas de estética</title>
+<meta name="claude:search" content="Site do JIMAY Clínicas, sistema de gestão para clínicas de estética, em tons de rosé claro e malva no modo escuro. Mostra os problemas da clínica, os módulos do sistema, como funciona, quem está por trás e convida para um diagnóstico gratuito online. Página institucional de produto, estilo landing page de software.">
+<meta name="description" content="Sistema de gestão para clínicas de estética: agenda, pacientes, protocolos, estoque e recebimentos em um só lugar. Diagnóstico gratuito online.">
+<link rel="icon" href="assets/clinicas-principal-claro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#FDF3F0,#46373E);--sup:light-dark(#FFFCFA,#58444C);--ink:light-dark(#5C4046,#FCF2EE);
+ --mut:light-dark(#8F6F76,#D9C3C6);--line:light-dark(#F2DFD9,#6A545C);--rose:light-dark(#C25B7C,#F4B7CD);
+ --soft:light-dark(#F7E7E3,#624D56);--b1:light-dark(#FACDDB,#95687C);--b2:light-dark(#F8BEBE,#8C5F69);--b3:light-dark(#EBBED7,#785A81);
+ --onb:light-dark(#5C4046,#FCF2EE);--sh:light-dark(rgba(92,64,70,.07),rgba(0,0,0,.25))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font:16px/1.6 Inter,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:34px;margin-bottom:12px}
+.kicker{font-size:14px;font-weight:700;color:var(--rose);margin-bottom:10px}
+section{padding:76px 0}
+.btn{display:inline-block;background:linear-gradient(90deg,#F4B7CD,#EEAA9B);color:#5C4046;font-weight:700;padding:16px 32px;border-radius:8px;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.04)}
+.btn.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,183,205,.6)}50%{box-shadow:0 0 0 14px rgba(244,183,205,0)}}
+.btn-ghost{display:inline-block;border:2px solid var(--line);color:var(--mut);font-weight:700;padding:14px 28px;border-radius:8px;font-size:17px;cursor:default}
+header{background:var(--sup);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1120px;margin:0 auto}
+.nav img{height:40px;width:auto}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:22px;font-size:15px}
+.nav nav a:hover{color:var(--rose)}
+.nav nav a.cta{background:linear-gradient(90deg,#F4B7CD,#EEAA9B);color:#5C4046;padding:9px 18px;border-radius:8px}
+.ld{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ll{display:none}:root:not([data-theme=light]) .ld{display:inline-block}}
+:root[data-theme=dark] .ll{display:none}:root[data-theme=dark] .ld{display:inline-block}
+.hero{background:var(--sup);border-bottom:1px solid var(--line);padding:84px 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:50px;margin-bottom:18px}
+.hero p.sub{font-size:20px;color:var(--mut);margin-bottom:32px;max-width:560px}
+.lema{background:linear-gradient(120deg,var(--b1),var(--b2) 50%,var(--b3));color:var(--onb);padding:40px 0;text-align:center}
+.lema p{font-size:27px;font-weight:700;line-height:1.35;max-width:940px;margin:0 auto}
+.lema small{display:block;font-size:14px;font-weight:600;margin-top:10px;opacity:.8}
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--sup);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 2px 6px var(--sh)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:16px}
+.ico{width:42px;height:42px;border-radius:10px;background:var(--soft);color:var(--rose);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-size:13px;font-weight:800;color:var(--rose);letter-spacing:1px;margin-bottom:6px}
+.lista{list-style:none;margin-top:10px}
+.lista li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lista li:last-child{border-bottom:0}
+.lista b{font-weight:600}
+.lista span{color:var(--rose);font-size:14px}
+.top-g{border-top:5px solid transparent;border-image:linear-gradient(90deg,#F4B7CD,#EEAA9B) 1;border-radius:0 0 14px 14px}
+.preco{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;background:linear-gradient(120deg,var(--b1),var(--b2) 50%,var(--b3));color:var(--onb);border-radius:14px;padding:26px 30px}
+.preco b{font-size:40px;line-height:1}.preco small{font-size:16px;font-weight:600}
+.preco h3{color:var(--onb);font-size:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.pessoa{display:grid;grid-template-columns:150px minmax(0,1fr);margin-top:28px;gap:22px;align-items:start}
+.pessoa img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+.pessoa h3{font-size:22px;margin-bottom:2px}
+.pessoa .papel{color:var(--rose);font-weight:600;font-size:15px}
+.pessoa p.txt{margin-top:10px;color:var(--ink);font-size:15.5px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-left:4px solid #F4B7CD;border-radius:8px;padding:8px 14px}
+.stat b{display:block;font-size:20px}.stat span{font-size:13px;color:var(--mut)}
+.cred{margin-top:12px;color:var(--mut);font-size:14px}
+.pessoa.solo{grid-template-columns:240px minmax(0,1fr);gap:36px}
+.historia-x{margin-top:22px;border:2px dashed var(--line);border-radius:14px;padding:22px 26px;color:var(--mut);text-align:center}
+.diag{background:var(--sup);border:1px solid var(--line);border-top:5px solid #F4B7CD;border-radius:14px;padding:56px;text-align:center;box-shadow:0 2px 10px var(--sh)}
+.diag p{max-width:660px;margin:12px auto 30px;color:var(--mut);font-size:18px}
+footer{padding:34px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);text-align:center;background:var(--sup)}
+footer a{color:var(--rose);font-weight:600}
+.fx{background:linear-gradient(140deg,var(--b1),var(--b2) 50%,var(--b3));border-radius:16px;padding:28px;min-height:392px;display:flex;flex-direction:column;gap:18px;color:var(--onb)}
+.fx .tag{font-size:14px;font-weight:700}
+.rail{display:flex;align-items:center}
+.rail .n{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:var(--onb);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;background:rgba(255,255,255,.35);transition:all .4s}
+.rail .l{height:2px;background:rgba(255,255,255,.5);flex:1;position:relative;overflow:hidden}
+.rail .l i{position:absolute;inset:0;background:var(--onb);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.rail .n.done{border-color:var(--onb)}
+.rail .n.on{background:var(--sup);border-color:var(--sup);color:var(--rose);transform:scale(1.14)}
+.rail .l.done i{transform:scaleX(1)}
+.cena{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;transition:opacity .35s,transform .35s}
+.cena.sai{opacity:0;transform:translateY(8px)}
+.cena small{font-size:13px;font-weight:800;opacity:.85}
+.cena b{font-size:32px;line-height:1.15}
+.cena span{font-size:17px;opacity:.9}
+.medidor div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.medidor .t{height:8px;border-radius:8px;background:rgba(255,255,255,.45);overflow:hidden;display:block}
+.medidor .t i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#F4B7CD,#E0AD91);transition:width .9s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){
+ .nav{flex-wrap:wrap;justify-content:center}
+ .nav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}
+ .nav nav a{margin-left:0;font-size:14px}
+ .g4,.g3,.g2,.hero-grid,.duo{grid-template-columns:minmax(0,1fr)}
+ .hero h1{font-size:34px}.lema p{font-size:21px}.diag{padding:32px 20px}.cena b{font-size:25px}h2{font-size:28px}
+}
+@media (max-width:620px){.pessoa,.pessoa.solo{grid-template-columns:minmax(0,1fr)}.pessoa img{max-width:220px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <a href="../index.html" title="Nossas linhas"><img class="ll" src="assets/clinicas-horizontal-claro.png" alt="JIMAY Clínicas"><img class="ld" src="assets/clinicas-horizontal-escuro.png" alt="JIMAY Clínicas"></a>
+  <nav>
+   <a href="#problema">O problema</a>
+   <a href="#sistema">O sistema</a>
+   <a href="#como">Como funciona</a>
+   <a href="#quem">Quem somos</a>
+   <a href="../index.html">Nossas linhas</a>
+   <a class="cta" href="diagnostico.html">Diagnóstico gratuito</a>
+  </nav>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="kicker">JIMAY Clínicas · uma empresa Jimay</p>
+   <h1>Do primeiro contato ao retorno, com cuidado.</h1>
+   <p class="sub">Sistema de gestão para clínicas de estética: agenda, pacientes, protocolos, estoque e recebimentos em um só lugar.</p>
+   <a class="btn pulse" href="diagnostico.html">Fazer o diagnóstico gratuito</a>
+  </div>
+  <div class="fx" role="img" aria-label="Como o JIMAY Clínicas funciona: atender, agendar, precificar, receber e trazer de volta, em um só fluxo">
+   <p class="tag">Como o JIMAY Clínicas funciona</p>
+   <div class="rail" id="rail"></div>
+   <div class="cena" id="cena"><small id="c-k"></small><b id="c-t"></b><span id="c-d"></span></div>
+   <div class="medidor"><div><span>Controle da clínica (ilustrativo)</span><b id="m-n">20%</b></div><span class="t"><i id="m-b"></i></span></div>
+  </div>
+ </div>
+</div>
+
+<div class="lema"><div class="wrap">
+ <p>“Empresas organizadas crescem, desorganizadas quebram. Independente do tamanho.”</p>
+ <small>Jimay Growth</small>
+</div></div>
+
+<section id="problema">
+ <div class="wrap">
+  <p class="kicker">O problema</p>
+  <h2>Onde a clínica perde dinheiro sem ver</h2>
+  <p style="max-width:720px;color:var(--mut);margin-bottom:32px">Raramente é falta de cuidado com a paciente. É falta de um fluxo único que ligue agenda, estoque e caixa.</p>
+  <div class="grid g4">
+   <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Preço sem custo</h3><p>O valor do procedimento não conta produto, hora-sala e hora da profissional.</p></div>
+   <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-4 7a4 4 0 003.5 6h5A4 4 0 0018 14l-4-7V3"/></svg></div><h3>Produto que falta</h3><p>A compra só acontece quando o frasco acaba, e a sessão agendada fica em risco.</p></div>
+   <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Recebimento solto</h3><p>Maquininha, Pix e caderno não conversam, e a taxa some na conta do mês.</p></div>
+   <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div><h3>Tudo na dona</h3><p>Só ela sabe agenda, preço e estoque. A clínica trava quando ela falta.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="sistema" style="background:var(--sup);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <p class="kicker">O sistema</p>
+  <h2>Tudo da clínica em um só lugar</h2>
+  <p style="max-width:760px;color:var(--mut);margin-bottom:32px">A mesma engenharia do sistema de gestão da Jimay, feita para a rotina da clínica de estética.</p>
+  <div class="grid g2">
+   <div class="card top-g">
+    <h3>Atendimento e paciente</h3>
+    <ul class="lista">
+     <li><b>Atendimento</b><span>MAY · WhatsApp</span></li>
+     <li><b>Agenda</b><span>Calendário do mês · Agendamento online</span></li>
+     <li><b>Pacientes e prontuário</b><span>Anamnese por link · Evolução · Fotos</span></li>
+     <li><b>Documentos</b><span>Termos · LGPD · Orçamento · Contrato</span></li>
+     <li><b>Retornos</b><span>Lembretes da próxima sessão</span></li>
+    </ul>
+   </div>
+   <div class="card top-g">
+    <h3>Gestão da clínica</h3>
+    <ul class="lista">
+     <li><b>Protocolos e preço</b><span>Materiais · Hora-sala · Markup</span></li>
+     <li><b>Estoque</b><span>Reserva no agendamento · Lote</span></li>
+     <li><b>Compras</b><span>30 dias à frente da agenda</span></li>
+     <li><b>Financeiro</b><span>Maquininha e Pix integrados · Nota</span></li>
+     <li><b>Painel da dona</b><span>Ponto de equilíbrio</span></li>
+    </ul>
+   </div>
+  </div>
+  <p style="margin-top:22px;color:var(--mut);text-align:center"><b style="color:var(--ink)">Seus dados são só seus:</b> cada clínica vê apenas os próprios pacientes, agenda e números.</p>
+  <div class="preco">
+   <div><h3>Mensalidade do sistema</h3></div>
+   <div><b>R$ 150</b> <small>por mês</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="como">
+ <div class="wrap">
+  <p class="kicker">Como funciona</p>
+  <h2>Método claro, sem surpresas</h2>
+  <div class="grid g3" style="margin-top:28px">
+   <div class="card"><p class="num">ETAPA 1</p><h3>Diagnóstico</h3><p>Faça aqui no site, em 5 minutos, e veja a nota da sua clínica. Depois, uma conversa para ler o resultado juntos. Gratuito.</p></div>
+   <div class="card"><p class="num">ETAPA 2</p><h3>Implantação</h3><p>Cadastro dos seus protocolos, produtos e agenda, junto com a sua equipe.</p></div>
+   <div class="card"><p class="num">ETAPA 3</p><h3>Acompanhamento</h3><p>A MAY acompanha os números do mês e avisa quando algo sai do previsto.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="quem" style="background:var(--sup);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <p class="kicker">Quem somos</p>
+  <h2>A prática substitui a teoria</h2>
+  <p style="max-width:760px;color:var(--mut)">O JIMAY Clínicas é uma linha da Jimay Growth, com a mesma engenharia de gestão.</p>
+  <div class="card pessoa solo">
+   <img src="../assets/rafael.jpg" alt="Rafael Medeiros">
+   <div>
+    <h3>Rafael Medeiros</h3>
+    <p class="papel">Gestor de Operações · Fundador da Jimay Growth</p>
+    <p class="txt">Criou a parte de operações e de software do sistema. Conhece o fluxo por ter implantado na prática, do cadastro ao resultado do mês.</p>
+    <div class="stats">
+     <div class="stat"><b>20+ anos</b><span>em operações</span></div>
+     <div class="stat"><b>100+ pessoas</b><span>lideradas em 5 unidades</span></div>
+     <div class="stat"><b>R$ 1 milhão</b><span>de economia real em um processo automatizado</span></div>
+    </div>
+    <p class="cred">ISO 9001 · MBA em Gestão de Projetos</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="diagnostico">
+ <div class="wrap">
+  <div class="diag">
+   <p class="kicker">Comece por aqui</p>
+   <h2>Onde a sua clínica está deixando dinheiro na mesa?</h2>
+   <p>Responda 12 perguntas em cerca de 5 minutos e veja na hora a nota da sua clínica, área por área, e o seu maior gargalo. É gratuito, sem compromisso e as respostas ficam no seu aparelho.</p>
+   <a class="btn pulse" href="diagnostico.html">Fazer o diagnóstico agora</a>
+   &nbsp;&nbsp;
+   <span class="btn-ghost" title="Número oficial em criação">WhatsApp em breve</span>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><b style="color:var(--ink)">JIMAY Clínicas</b> · uma empresa <a href="../index.html">Jimay</a> · WhatsApp em breve · Instagram em breve</p>
+ </div>
+</footer>
+
+<script>
+{
+ const P=[
+  ['Passo 1','Atender','A MAY responde e marca a avaliação.',34],
+  ['Passo 2','Agendar','O agendamento já reserva o produto no estoque.',48],
+  ['Passo 3','Precificar','O protocolo sai com custo e margem.',62],
+  ['Passo 4','Receber','Valor e parcelas vão direto para a maquininha.',76],
+  ['Passo 5','Retornar','A paciente é lembrada da próxima sessão.',90],
+  ['Resultado','Do primeiro contato ao retorno, com cuidado.','Comece pelo diagnóstico gratuito.',100]];
+ const rail=document.getElementById('rail');let h='';
+ for(let i=0;i<5;i++){h+='<span class="n">'+(i+1)+'</span>'+(i<4?'<span class="l"><i></i></span>':'');}
+ rail.innerHTML=h;
+ const ns=rail.querySelectorAll('.n'),ls=rail.querySelectorAll('.l'),cena=document.getElementById('cena');
+ const show=k=>{const p=P[k];
+  for(let i=0;i<5;i++){ns[i].className='n'+(i<k||k===5?' done':'')+(i===k?' on':'');}
+  for(let j=0;j<4;j++){ls[j].className='l'+(j<k?' done':'');}
+  document.getElementById('c-k').textContent=p[0];document.getElementById('c-t').textContent=p[1];document.getElementById('c-d').textContent=p[2];
+  document.getElementById('m-b').style.width=p[3]+'%';document.getElementById('m-n').textContent=p[3]+'%';};
+ let k=0;show(0);
+ if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  setInterval(()=>{cena.classList.add('sai');setTimeout(()=>{k=(k+1)%P.length;show(k);cena.classList.remove('sai');},350);},2800);
+ }else show(5);
+}
+</script>
+</body>
+</html>

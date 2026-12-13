@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico gratuito – JIMAY Clínicas</title>
+<meta name="claude:search" content="Diagnóstico gratuito para clínicas de estética: uma ficha de 12 perguntas em seis áreas, com nota de 0 a 100 por área, nota geral e os três maiores gargalos calculados na hora. Tons de rosé, com modo escuro em malva. Funciona como um questionário de autoavaliação ou check-up de gestão.">
+<link rel="icon" href="assets/clinicas-principal-claro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#FDF3F0,#46373E);--surface:light-dark(#FFFCFA,#58444C);--tint:light-dark(#F7E7E3,#624D56);--fg:light-dark(#5C4046,#FCF2EE);
+ --muted:light-dark(#8F6F76,#D9C3C6);--line:light-dark(#F2DFD9,#6A545C);--accent:light-dark(#C25B7C,#F4B7CD);
+ --soft:light-dark(#FBE3EA,#6E5560);--on:#5C4046;--focus:light-dark(#C25B7C,#F4B7CD);
+ --good:light-dark(#2F7D4F,#6CC483);--warn:light-dark(#9A6200,#F0C56A);--bad:light-dark(#B23A3A,#F07A7A);
+ --b1:light-dark(#FACDDB,#95687C);--b2:light-dark(#F8BEBE,#8C5F69);--b3:light-dark(#EBBED7,#785A81)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,'Segoe UI',Arial,sans-serif;padding:0 16px 56px;overflow-x:clip}
+.wrap{max-width:880px;margin-inline:auto}
+.ld{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ll{display:none}:root:not([data-theme=light]) .ld{display:block}}
+:root[data-theme=dark] .ll{display:none}:root[data-theme=dark] .ld{display:block}
+.volta{display:inline-block;margin-top:14px;color:var(--accent);font-weight:600;text-decoration:none}
+header.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-block:24px 12px}
+header.top img{width:132px;height:auto}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;font-weight:800}
+.sub{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.track{flex:1;min-width:120px;height:8px;border-radius:8px;background:var(--tint);overflow:hidden}
+.track i,.res-row .t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#F4B7CD,#E0AD91);width:0;transition:width .25s}
+.bar b{font-variant-numeric:tabular-nums}
+.link{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;padding:10px 0}
+section{margin-top:28px}
+h2{font-size:23px;line-height:1.2;margin:0 0 10px;font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input[type=text],select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:72px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.open{background:linear-gradient(120deg,var(--b1),var(--b2) 50%,var(--b3));border-color:transparent}
+.open h2,.open label.f{color:var(--fg)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.legend span{background:var(--tint);border-radius:8px;padding:8px 10px}
+.legend b{color:var(--fg)}
+.area{margin-top:14px}
+.area header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.area h3{font-size:19px;margin:0;font-weight:700}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px 3px 10px;font-variant-numeric:tabular-nums;background:var(--tint);color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35}
+.pill.good::before{background:var(--good);opacity:1}.pill.warn::before{background:var(--warn);opacity:1}.pill.bad::before{background:var(--bad);opacity:1}
+.pill.good,.pill.warn,.pill.bad{color:var(--fg)}
+.q{padding-block:12px;border-top:1px solid var(--line)}
+.q p{margin:0 0 8px;font-weight:500}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0;width:100%;height:100%}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.25;background:var(--bg);color:var(--muted);transition:background .15s}
+.seg input:checked+span{background:linear-gradient(90deg,#F4B7CD,#EEAA9B);border-color:transparent;color:var(--on);font-weight:700}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.note{margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.res-row{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr) 44px;gap:10px;align-items:center;padding-block:6px;font-size:14px}
+.res-row .t{height:12px;border-radius:12px;background:var(--tint);overflow:hidden}
+.res-row b{text-align:right;font-variant-numeric:tabular-nums}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.focus div{background:var(--tint);border-radius:12px;padding:12px 14px}
+.focus small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.focus strong{display:block;font-size:18px;margin-top:2px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-size:14px;margin:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:linear-gradient(90deg,#F4B7CD,#EEAA9B);color:var(--on);text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--tint);color:var(--fg)}
+.btn[aria-disabled=true]{background:var(--tint);color:var(--muted);cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.msg{font-size:14px;color:var(--muted)}
+.geral{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,var(--b1),var(--b2) 50%,var(--b3));border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.geral b{font-size:44px;line-height:1;font-weight:800}.geral span{font-size:15px}.geral strong{display:block;font-size:18px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted)}
+#area-print{display:none}
+@media print{
+ body{background:#fff;padding:0;color:#5C4046}
+ .wrap{display:none!important}
+ #area-print{display:block!important;font-family:Inter,'Segoe UI',Arial,sans-serif}
+ #area-print .pr-top{display:flex;align-items:center;gap:18px;border-bottom:3px solid #F4B7CD;padding-bottom:14px;margin-bottom:18px}
+ #area-print .pr-top img{width:120px;height:auto}
+ #area-print h1{font-size:22px;margin:0}
+ #area-print .pr-data{color:#8F6F76;font-size:13px}
+ #area-print pre{font:14px/1.55 Inter,'Segoe UI',Arial,sans-serif;border:0;background:#fff;padding:0}
+ #area-print .pr-foot{margin-top:20px;border-top:1px solid #F2DFD9;padding-top:10px;font-size:12px;color:#8F6F76}
+}
+@media(max-width:560px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.res-row{grid-template-columns:100px minmax(0,1fr) 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="volta" href="index.html">← Voltar ao site</a>
+ <header class="top">
+  <img class="ll" alt="JIMAY Clínicas" src="assets/clinicas-principal-claro.png"><img class="ld" alt="JIMAY Clínicas" src="assets/clinicas-principal-escuro.png">
+  <div><h1>Diagnóstico gratuito da sua clínica</h1><p class="sub">Um presente do JIMAY Clínicas para a sua clínica. Responda 12 perguntas em cerca de 5 minutos: o resultado aparece no fim, com a nota geral, a nota por área e os seus três maiores gargalos. As respostas ficam só no seu aparelho.</p></div>
+ </header>
+ <div class="bar"><span><b id="count">0</b> de <b id="total">12</b> respostas</span><div class="track" aria-hidden="true"><i id="prog"></i></div><button class="link" id="demo" type="button">Ver exemplo preenchido</button><button class="link" id="reset" type="button">Limpar ficha</button></div>
+
+ <section>
+  <h2>Clínica</h2>
+  <div class="card"><div class="grid">
+   <label class="f" for="empresa">Clínica<input id="empresa" type="text" autocomplete="off"></label>
+   <label class="f" for="contato">Seu nome<input id="contato" type="text" autocomplete="off"></label>
+   <label class="f" for="porte">Quantas profissionais atendem<select id="porte"><option value="">Selecione</option><option>Só eu</option><option>2 a 3</option><option>4 a 9</option><option>10 ou mais</option></select></label>
+   <label class="f" for="perfil">Onde controla hoje<select id="perfil"><option value="">Selecione</option><option>Caderno e agenda de papel</option><option>Agenda do celular e WhatsApp</option><option>Planilhas</option><option>Um sistema</option></select></label>
+  </div></div>
+ </section>
+
+ <section>
+  <div class="card open">
+   <h2>Pergunta de abertura</h2>
+   <label class="f" for="abertura">Como você controla hoje agenda, estoque e dinheiro da clínica?<textarea id="abertura" placeholder="Conte em uma frase"></textarea></label>
+  </div>
+ </section>
+
+ <section>
+  <h2>As áreas da clínica</h2>
+  <div class="legend"><span><b>0</b> Não existe ou só de cabeça</span><span><b>1</b> Caderno, planilha ou controle solto</span><span><b>2</b> Existe, mas falha ou não é usado</span><span><b>3</b> Funciona e é medido</span></div>
+  <div id="areas"></div>
+ </section>
+
+ <section>
+  <h2>Resultado</h2>
+  <div class="card">
+   <div class="geral" id="geral"></div><div id="bars"></div>
+   <div class="focus" id="focus"></div>
+   <pre id="report"></pre>
+   <div class="actions"><button class="btn" id="pdf" type="button">Salvar meu resultado em PDF</button><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar meu resultado no WhatsApp</a><button class="btn ghost" id="copy" type="button">Copiar em texto</button></div>
+   <p class="msg" style="margin-top:10px">O botão de PDF abre a janela de impressão do navegador: escolha “Salvar como PDF”. <span id="wamsg"></span> <span id="copymsg" role="status"></span></p>
+  </div>
+  <div class="card" id="pos-envio" hidden style="border-color:var(--accent);margin-top:14px"><b>Suas respostas foram apagadas deste aparelho.</b> O resultado continua nesta tela até você fechar a página, para você ainda salvar o PDF, copiar ou enviar.</div>
+  <p class="foot">Pontuação de 0 a 100 por área, a partir das suas respostas. É um ponto de partida para priorizar, não uma auditoria. Envie o resultado e receba, sem custo, a leitura comentada em uma conversa.</p>
+ </section>
+</div>
+<div id="area-print" aria-hidden="true">
+ <div class="pr-top"><img src="assets/clinicas-principal-claro.png" alt="JIMAY Clínicas"><div><h1>Diagnóstico JIMAY Clínicas — resultado</h1><div class="pr-data" id="pr-data"></div></div></div>
+ <pre id="pr-corpo"></pre>
+ <div class="pr-foot">JIMAY Clínicas · uma empresa Jimay · jimaygrowth.com.br</div>
+</div>
+<script>
+{
+// Número oficial do WhatsApp do JIMAY Clínicas: preencher quando a Muse criar (só dígitos, com 55 e DDD). Vazio = botão "em breve".
+const WA_NUMERO='';
+const AREAS=[
+{id:'age',nome:'Agenda e Atendimento',mod:'Agenda e Atendimento (MAY)',imp:'horário vago, falta sem aviso e contato que esfria no WhatsApp',q:['Os agendamentos ficam em um só lugar, com confirmação e lembrete para a paciente?','Todo contato que chega (WhatsApp, Instagram) é respondido e registrado até virar agendamento?']},
+{id:'pac',nome:'Pacientes e Prontuário',mod:'Pacientes, Prontuário e Documentos',imp:'histórico perdido, termo sem assinatura e risco com a LGPD',q:['Cada paciente tem anamnese, evolução e fotos registradas a cada sessão?','Termos de consentimento e de uso de imagem são assinados e guardados por procedimento?']},
+{id:'pre',nome:'Protocolos e Preço',mod:'Protocolos e Precificação',imp:'procedimento vendido abaixo do custo e desconto que vira prejuízo',q:['O preço de cada protocolo sai do custo (produto, hora-sala e hora da profissional) mais a margem?','Você sabe quanto a clínica precisa faturar no mês para pagar as contas (ponto de equilíbrio)?']},
+{id:'est',nome:'Estoque e Compras',mod:'Estoque e Compras',imp:'produto vencido, compra de última hora e sessão remarcada',q:['O saldo de produtos bate com o que está na prateleira, com lote e validade controlados?','A compra é feita olhando a agenda, antes de o produto faltar?']},
+{id:'fin',nome:'Recebimentos e Financeiro',mod:'Financeiro e Recebimentos',imp:'taxa da maquininha escondida, caixa misturado e mês sem resultado claro',q:['Cada atendimento tem o recebimento registrado (forma, parcelas e taxa da maquininha)?','As contas da clínica ficam separadas das pessoais, e você vê o resultado do mês?']},
+{id:'ret',nome:'Retorno e Fidelização',mod:'Retornos e Comercial',imp:'protocolo abandonado no meio e paciente que não volta',q:['As pacientes são lembradas do retorno e da próxima sessão do protocolo?','Você sabe de onde vêm as novas pacientes (indicação, Instagram, anúncio)?']}];
+const TOTAL=AREAS.reduce((s,a)=>s+a.q.length,0);
+const nivel=p=>p<34?'Clínica no improviso':p<67?'Controles parciais':'Gestão estruturada';
+const reco=(G,done)=>{if(G===null||!done.length)return '';const c=done[0];if(c.pct<34)return 'Há uma área crítica, com dinheiro escapando: começar a implantação por '+c.a.nome+'.';if(G<67)return 'Controles parciais e clínica dependente da dona: implantação por etapas, começando por '+c.a.nome+'.';return 'Gestão estruturada: o caminho é o acompanhamento mensal dos números, para manter e refinar.';};
+const OPT=['Não existe','Controle solto','Existe, falha','Funciona'];
+const KEY='jimay-clinicas-diagnostico-v1';
+let S={f:{},a:{},n:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cls=p=>p<34?'bad':p<67?'warn':'good';
+const FIELDS=['empresa','contato','porte','perfil','abertura'];
+$('areas').innerHTML=AREAS.map(a=>'<div class="card area"><header><h3>'+esc(a.nome)+'</h3><span class="pill" id="pill-'+a.id+'">sem resposta</span></header>'+
+ a.q.map((q,i)=>'<div class="q"><p>'+esc(q)+'</p><fieldset><legend class="sr">'+esc(q)+'</legend><div class="seg">'+OPT.map((o,v)=>'<label><input type="radio" name="'+a.id+i+'" value="'+v+'"><span>'+o+'</span></label>').join('')+'</div></fieldset></div>').join('')+
+ '<label class="f note">Observação<textarea id="n-'+a.id+'" rows="2"></textarea></label></div>').join('');
+const fill=()=>{
+ document.querySelectorAll('.seg input').forEach(i=>{i.checked=(S.a[i.name]===i.value);});
+ FIELDS.forEach(id=>{$(id).value=S.f[id]||'';});
+ AREAS.forEach(a=>{$('n-'+a.id).value=S.n[a.id]||'';});
+};
+fill();
+document.querySelectorAll('.seg input').forEach(i=>i.addEventListener('change',()=>{S.a[i.name]=i.value;save();render();}));
+FIELDS.forEach(id=>$(id).addEventListener('input',()=>{S.f[id]=$(id).value;save();render();}));
+AREAS.forEach(a=>$('n-'+a.id).addEventListener('input',()=>{S.n[a.id]=$('n-'+a.id).value;save();render();}));
+const score=a=>{let s=0,n=0;a.q.forEach((q,i)=>{const v=S.a[a.id+i];if(v!==undefined){s+=+v;n++;}});return {n,pct:n?Math.round(s/(n*3)*100):null};};
+let G=null,R='';
+function render(){
+ let tot=0;const rows=AREAS.map(a=>{const r=score(a);tot+=r.n;return Object.assign({a},r);});
+ $('count').textContent=tot;$('prog').style.width=(tot/TOTAL*100)+'%';$('total').textContent=TOTAL;
+ rows.forEach(r=>{const p=$('pill-'+r.a.id);if(r.pct===null){p.textContent='sem resposta';p.className='pill';}else{p.textContent=r.pct+' / 100';p.className='pill '+cls(r.pct);}});
+ const done=rows.filter(r=>r.pct!==null).sort((x,y)=>x.pct-y.pct);
+ let gs=0,gn=0;Object.keys(S.a).forEach(k=>{gs+=+S.a[k];gn++;});G=gn?Math.round(gs/(gn*3)*100):null;R=reco(G,done);
+ $('geral').innerHTML=G===null?'<span>Responda as perguntas para ver a nota geral da clínica.</span>':'<b>'+G+'</b><span><strong>'+nivel(G)+'</strong>Nota geral de 0 a 100, com '+tot+' de '+TOTAL+' respostas.</span><span style="flex-basis:100%"><strong>Caminho recomendado</strong>'+esc(R)+'</span>';
+ $('bars').innerHTML=rows.map(r=>'<div class="res-row"><span>'+esc(r.a.nome)+'</span><div class="t"><i style="width:'+(r.pct||0)+'%"></i></div><b>'+(r.pct===null?'–':r.pct)+'</b></div>').join('');
+ $('focus').innerHTML=!done.length?'<div><small>Gargalo prioritário</small><strong>Responda ao menos uma área</strong></div>':
+  done.slice(0,3).map((r,i)=>'<div><small>'+(i==0?'Gargalo prioritário':i==1?'Segundo ponto':'Terceiro ponto')+'</small><strong>'+esc(r.a.nome)+'</strong><span class="msg">'+r.pct+' de 100. Costuma causar: '+esc(r.a.imp)+'.</span></div>').join('');
+ $('report').textContent=buildReport(rows,done,tot);
+ const F=S.f;let m='Olá! Fiz o diagnóstico gratuito do JIMAY Clínicas.';
+ if(F.empresa)m+='\nClínica: '+F.empresa;if(F.contato)m+='\nNome: '+F.contato;if(F.porte)m+='\nProfissionais: '+F.porte;if(F.perfil)m+='\nControla hoje em: '+F.perfil;
+ if(G!==null)m+='\nNota geral: '+G+' de 100 ('+nivel(G)+')';rows.forEach(r=>{if(r.pct!==null)m+='\n- '+r.a.nome+': '+r.pct;});
+ if(done.length)m+='\nMaior gargalo: '+done[0].a.nome;if(R)m+='\nCaminho: '+R;m+='\nQuero receber a leitura comentada.';
+ const wa=$('wa');
+ if(WA_NUMERO){wa.href='https://wa.me/'+WA_NUMERO+'?text='+encodeURIComponent(m);wa.removeAttribute('aria-disabled');wa.textContent='Enviar meu resultado no WhatsApp';$('wamsg').textContent='O WhatsApp abre com o resumo em texto; o PDF você pode anexar na conversa.';}
+ else{wa.href='#';wa.setAttribute('aria-disabled','true');wa.textContent='WhatsApp em breve';$('wamsg').textContent='O envio pelo WhatsApp entra quando o número oficial estiver no ar.';}
+}
+function buildReport(rows,done,tot){
+ const F=S.f,d=new Date().toLocaleDateString('pt-BR');
+ let t='MINI-RELATÓRIO DE DIAGNÓSTICO DA CLÍNICA\n'+(F.empresa||'Clínica não informada')+(F.contato?' · '+F.contato:'')+'\nData: '+d+(F.porte?' · Profissionais: '+F.porte:'')+(F.perfil?' · Controla hoje em: '+F.perfil:'')+'\n';
+ if(F.abertura)t+='\nComo controla hoje: '+F.abertura+'\n';
+ if(G!=null)t+='\nNota geral da clínica: '+G+' de 100 ('+nivel(G)+').\n';
+ t+='\nPontuação por área (0 a 100):\n';
+ rows.forEach(r=>{t+='- '+r.a.nome+': '+(r.pct===null?'sem resposta':r.pct)+'\n';});
+ if(done.length){
+  t+='\nGargalo prioritário: '+done[0].a.nome+' ('+done[0].pct+'). Costuma causar: '+done[0].a.imp+'. Módulo sugerido: '+done[0].a.mod+'.';
+  if(done[1])t+='\nSegundo ponto de atenção: '+done[1].a.nome+' ('+done[1].pct+').';
+  if(done[2])t+='\nTerceiro ponto de atenção: '+done[2].a.nome+' ('+done[2].pct+').';
+  if(tot<TOTAL)t+='\n(Resultado parcial: '+tot+' de '+TOTAL+' perguntas respondidas.)';
+ }
+ const notes=AREAS.filter(a=>S.n[a.id]&&S.n[a.id].trim()).map(a=>'- '+a.nome+': '+S.n[a.id].trim());
+ if(notes.length)t+='\n\nObservações:\n'+notes.join('\n');
+ if(R)t+='\n\nCaminho recomendado: '+R;
+ t+='\n\nPróximo passo: conversa gratuita para ler este resultado.\nJIMAY Clínicas · uma empresa Jimay · jimaygrowth.com.br';
+ return t;
+}
+const apaga=()=>{S={f:{},a:{},n:{}};try{localStorage.removeItem(KEY);}catch(e){}fill();};
+const encerra=()=>{apaga();$('pos-envio').hidden=false;};
+$('copy').addEventListener('click',()=>{
+ const txt=$('report').textContent,m=$('copymsg');
+ const fb=()=>{const r=document.createRange();r.selectNodeContents($('report'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Texto selecionado. Use Ctrl+C para copiar.';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>{m.textContent='Copiado.';encerra();},()=>{fb();encerra();});}else{fb();encerra();}
+});
+let armed=false;
+$('reset').addEventListener('click',()=>{
+ const b=$('reset');
+ if(!armed){armed=true;b.textContent='Confirmar: apagar tudo';setTimeout(()=>{armed=false;b.textContent='Limpar ficha';},4000);return;}
+ apaga();armed=false;b.textContent='Limpar ficha';$('copymsg').textContent='';$('pos-envio').hidden=true;render();
+});
+$('pdf').addEventListener('click',()=>{
+ $('pr-corpo').textContent=$('report').textContent;
+ $('pr-data').textContent='Gerado em '+new Date().toLocaleDateString('pt-BR');
+ try{window.print();}catch(e){}
+ encerra();
+});
+$('wa').addEventListener('click',e=>{
+ if(!WA_NUMERO){e.preventDefault();return;}
+ encerra();$('pos-envio').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('demo').addEventListener('click',()=>{
+ const pad={age:[2,1],pac:[1,0],pre:[0,0],est:[1,0],fin:[1,1],ret:[0,1]};
+ S.a={};AREAS.forEach(a=>a.q.forEach((q,i)=>{S.a[a.id+i]=String(pad[a.id][i]);}));
+ S.f={empresa:'Clínica Exemplo',contato:'Dona da clínica',porte:'2 a 3',perfil:'Agenda do celular e WhatsApp',abertura:'Agenda no celular, estoque de olho e o dinheiro no caderno.'};
+ save();fill();render();$('geral').scrollIntoView({behavior:'smooth',block:'center'});
+});
+render();
+}
+</script>
+</body>
+</html>

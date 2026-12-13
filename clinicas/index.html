@@ -105,6 +105,8 @@ footer a{color:var(--rose);font-weight:600}
 }
 @media (max-width:620px){.pessoa,.pessoa.solo{grid-template-columns:minmax(0,1fr)}.pessoa img{max-width:220px}}
 </style>
+<style>:root{--tema-ativo:var(--rose);--tema-ativo-txt:light-dark(#FFFFFF,#46373E);--tema-fundo:var(--sup)}</style>
+<script src="../assets/tema.js"></script>
 </head>
 <body>
 
@@ -118,6 +120,7 @@ footer a{color:var(--rose);font-weight:600}
    <a href="#quem">Quem somos</a>
    <a href="../index.html">Nossas linhas</a>
    <a class="cta" href="diagnostico.html">Diagnóstico gratuito</a>
+   <span data-tema-slot></span>
   </nav>
  </div>
 </header>

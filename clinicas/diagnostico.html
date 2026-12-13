@@ -94,10 +94,13 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 @media(max-width:560px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.res-row{grid-template-columns:100px minmax(0,1fr) 40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>:root{--tema-ativo:var(--accent);--tema-ativo-txt:light-dark(#FFFFFF,#46373E);--tema-fundo:var(--surface)}</style>
+<script src="../assets/tema.js"></script>
 </head>
 <body>
 <div class="wrap">
  <a class="volta" href="index.html">← Voltar ao site</a>
+ <div data-tema-slot style="display:flex;justify-content:flex-end;padding-top:14px"></div>
  <header class="top">
   <img class="ll" alt="JIMAY Clínicas" src="assets/clinicas-principal-claro.png"><img class="ld" alt="JIMAY Clínicas" src="assets/clinicas-principal-escuro.png">
   <div><h1>Diagnóstico gratuito da sua clínica</h1><p class="sub">Um presente do JIMAY Clínicas para a sua clínica. Responda 12 perguntas em cerca de 5 minutos: o resultado aparece no fim, com a nota geral, a nota por área e os seus três maiores gargalos. As respostas ficam só no seu aparelho.</p></div>

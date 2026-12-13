@@ -82,7 +82,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 @media(max-width:560px){.seg{grid-template-columns:repeat(2,1fr)}.res-row{grid-template-columns:110px 1fr 40px}.logo img{width:92px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>:root:root:root{--bg:#FAFAF9;--surface:#FFFFFF;--tint:#F3F1EE;--fg:#1F2329;--muted:#6B7280;--line:#E6E4E1;--accent:#6F172F;--accent-soft:#FBF3F5;--on-accent:#FFFFFF;--navy:#393A3F;--good:#1F7A4D;--good-soft:#E2F2E9;--warn:#8A5B0B;--warn-soft:#FBF0DA;--bad:#A8392A;--bad-soft:#F9E2DE;--logo-bg:transparent;--focus:#6F172F;color-scheme:light}.link{color:#6F172F}.wa{background:#1F7A4D}.volta{color:#6F172F}.volta{display:inline-block;margin-top:14px;color:#E5505F;font-weight:600;text-decoration:none}.link{color:#E5505F}.wa{background:#1F7A4D}</style>
+<style>:root:root:root{--bg:#EFE9E2;--surface:#FBF8F4;--tint:#F5EFE8;--fg:#1F2329;--muted:#6B6468;--line:#E0D6CC;--accent:#8A1D3A;--accent-soft:#F6E9EC;--on-accent:#FFFFFF;--navy:#393A3F;--good:#1F7A4D;--good-soft:#E2F2E9;--warn:#8A5B0B;--warn-soft:#FBF0DA;--bad:#A8392A;--bad-soft:#F9E2DE;--logo-bg:transparent;--focus:#8A1D3A;--lk:#8A1D3A;--tema-ativo:#8A1D3A;--tema-fundo:#FBF8F4;color-scheme:light}:root:root:root[data-theme=dark]{--bg:#1B191D;--surface:#241C22;--tint:#2E2228;--fg:#F4F1F2;--muted:#B8B2B5;--line:#3A2C33;--accent:#B0304F;--accent-soft:#3A1F28;--on-accent:#FFFFFF;--navy:#F4F1F2;--good:#6FCB9B;--good-soft:#1F3B31;--warn:#E5B35E;--warn-soft:#41331B;--bad:#EE9784;--bad-soft:#47241F;--logo-bg:transparent;--focus:#E26A86;--lk:#E26A86;--tema-ativo:#B0304F;--tema-fundo:#241C22;color-scheme:dark}body{background:linear-gradient(160deg,var(--bg),var(--surface))!important;min-height:100vh}.wa{background:#1F7A4D}.volta{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none}.link,.volta{color:var(--lk)}.logo .ld{display:none}:root[data-theme=dark] .logo .ll{display:none}:root[data-theme=dark] .logo .ld{display:block}</style><script src="assets/tema.js"></script>
 <style>
 #area-print{display:none}
 @media print{
@@ -99,8 +99,9 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 </style>
 <div class="wrap">
  <a class="volta" href="growth.html">← Voltar ao site</a>
+ <div data-tema-slot style="display:flex;justify-content:flex-end;padding-top:14px"></div>
  <header class="top">
-  <div class="logo"><img alt="Jimay" src="assets/jimay-oficial.png"></div>
+  <div class="logo"><img class="ll" alt="Jimay" src="assets/jimay-oficial.png"><img class="ld" alt="Jimay" src="assets/jimay-oficial-escuro.png"></div>
   <div><h1>Diagnóstico gratuito da sua operação</h1><p class="sub">Um presente da Jimay para a sua empresa. Responda 12 perguntas em cerca de 5 minutos: o resultado aparece no fim, com a nota geral, a nota por área e os seus três maiores gargalos. As respostas ficam só no seu aparelho.</p></div>
  </header>
  <div class="bar"><span><b id="count">0</b> de <b id="total">12</b> respostas</span><div class="track" aria-hidden="true"><i id="prog"></i></div><button class="link" id="demo" type="button" hidden>Ver exemplo preenchido</button><button class="link" id="reset" type="button">Limpar ficha</button></div>

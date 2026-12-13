@@ -150,7 +150,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 </div>
 <script>
 {
-// Número oficial do WhatsApp do JIMAY Clínicas: preencher quando a Muse criar (só dígitos, com 55 e DDD). Vazio = botão "em breve".
+// Número oficial do WhatsApp do JIMAY Clínicas: preencher quando a Muse criar (só dígitos, com 55 e DDD). Vazio = botão escondido.
 const WA_NUMERO='';
 const AREAS=[
 {id:'age',nome:'Agenda e Atendimento',mod:'Agenda e Atendimento (MAY)',imp:'horário vago, falta sem aviso e contato que esfria no WhatsApp',q:['Os agendamentos ficam em um só lugar, com confirmação e lembrete para a paciente?','Todo contato que chega (WhatsApp, Instagram) é respondido e registrado até virar agendamento?']},
@@ -201,8 +201,8 @@ function render(){
  if(G!==null)m+='\nNota geral: '+G+' de 100 ('+nivel(G)+')';rows.forEach(r=>{if(r.pct!==null)m+='\n- '+r.a.nome+': '+r.pct;});
  if(done.length)m+='\nMaior gargalo: '+done[0].a.nome;if(R)m+='\nCaminho: '+R;m+='\nQuero receber a leitura comentada.';
  const wa=$('wa');
- if(WA_NUMERO){wa.href='https://wa.me/'+WA_NUMERO+'?text='+encodeURIComponent(m);wa.removeAttribute('aria-disabled');wa.textContent='Enviar meu resultado no WhatsApp';$('wamsg').textContent='O WhatsApp abre com o resumo em texto; o PDF você pode anexar na conversa.';}
- else{wa.href='#';wa.setAttribute('aria-disabled','true');wa.textContent='WhatsApp em breve';$('wamsg').textContent='O envio pelo WhatsApp entra quando o número oficial estiver no ar.';}
+ if(WA_NUMERO){wa.style.display='';wa.href='https://wa.me/'+WA_NUMERO+'?text='+encodeURIComponent(m);wa.removeAttribute('aria-disabled');wa.textContent='Enviar meu resultado no WhatsApp';$('wamsg').textContent='O WhatsApp abre com o resumo em texto; o PDF você pode anexar na conversa.';}
+ else{wa.href='#';wa.style.display='none';$('wamsg').textContent='';}
 }
 function buildReport(rows,done,tot){
  const F=S.f,d=new Date().toLocaleDateString('pt-BR');

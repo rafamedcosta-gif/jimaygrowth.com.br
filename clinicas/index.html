@@ -32,7 +32,10 @@ section{padding:76px 0}
 header{background:var(--sup);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1120px;margin:0 auto}
 .nav img{height:40px;width:auto}
-.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:22px;font-size:15px}
+.nav{flex-wrap:wrap;row-gap:10px}
+.nav nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px 18px}
+.nav nav .tema-sel{margin-left:0}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .nav nav a:hover{color:var(--rose)}
 .nav nav a.cta{background:linear-gradient(90deg,#F4B7CD,#EEAA9B);color:#5C4046;padding:9px 18px;border-radius:8px}
 .ld{display:none}
@@ -237,15 +240,13 @@ footer a{color:var(--rose);font-weight:600}
    <h2>Onde a sua clínica está deixando dinheiro na mesa?</h2>
    <p>Responda 12 perguntas em cerca de 5 minutos e veja na hora a nota da sua clínica, área por área, e o seu maior gargalo. É gratuito, sem compromisso e as respostas ficam no seu aparelho.</p>
    <a class="btn pulse" href="diagnostico.html">Fazer o diagnóstico agora</a>
-   &nbsp;&nbsp;
-   <span class="btn-ghost" title="Número oficial em criação">WhatsApp em breve</span>
   </div>
  </div>
 </section>
 
 <footer>
  <div class="wrap">
-  <p><b style="color:var(--ink)">JIMAY Clínicas</b> · uma empresa <a href="../index.html">Jimay</a> · WhatsApp em breve · Instagram em breve</p>
+  <p><b style="color:var(--ink)">JIMAY Clínicas</b> · uma empresa <a href="../index.html">Jimay</a></p>
  </div>
 </footer>
 

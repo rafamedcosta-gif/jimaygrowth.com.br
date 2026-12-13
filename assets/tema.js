@@ -1,8 +1,8 @@
-/* Tema claro/escuro do site Jimay: padrão claro, escolha guardada neste navegador */
+/* Tema claro/escuro do site Jimay: sempre abre no claro; o escuro vale só enquanto a página estiver aberta */
 (function(){
-  var K='jimay-tema',d=document.documentElement,t='light';
-  try{t=localStorage.getItem(K)||'light'}catch(e){}
-  d.setAttribute('data-theme',t==='dark'?'dark':'light');
+  var K='jimay-tema',d=document.documentElement;
+  try{localStorage.removeItem(K)}catch(e){}
+  d.setAttribute('data-theme','light');
   function marca(b){var esc=d.getAttribute('data-theme')==='dark';
     b.querySelector('[data-v=light]').setAttribute('aria-pressed',String(!esc));
     b.querySelector('[data-v=dark]').setAttribute('aria-pressed',String(esc));}
@@ -11,7 +11,7 @@
     var b=document.createElement('div');b.className='tema-sel';b.setAttribute('role','group');b.setAttribute('aria-label','Tema');
     b.innerHTML='<button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button>';
     b.addEventListener('click',function(ev){var v=ev.target.getAttribute&&ev.target.getAttribute('data-v');if(!v)return;
-      d.setAttribute('data-theme',v);try{localStorage.setItem(K,v)}catch(e){}marca(b);});
+      d.setAttribute('data-theme',v);marca(b);});
     var slot=document.querySelector('[data-tema-slot]');
     if(slot)slot.appendChild(b);else{b.classList.add('solto');document.body.appendChild(b);}
     marca(b);
